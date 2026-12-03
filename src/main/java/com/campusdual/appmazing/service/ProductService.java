@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service("ProductService")
 @Lazy
@@ -44,7 +45,26 @@ public class ProductService implements IProductService {
 
     @Override
     public int updateProduct(ProductDTO productDTO) {
-        return insertProduct(productDTO);
+        ProductDTO found = this.queryProduct(productDTO);
+
+        if (productDTO.getName() != null && !Objects.equals(productDTO.getName(), found.getName())) {
+            found.setName(productDTO.getName());
+        }
+        if (productDTO.getStock() != null && !Objects.equals(productDTO.getStock(), found.getStock())) {
+            found.setStock(productDTO.getStock());
+        }
+        if (productDTO.getPrice() != null
+                && (found.getPrice() == null || productDTO.getPrice().compareTo(found.getPrice()) != 0)) {
+            found.setPrice(productDTO.getPrice());
+        }
+        if (productDTO.getActive() != null && !Objects.equals(productDTO.getActive(), found.getActive())) {
+            found.setActive(productDTO.getActive());
+        }
+        if (productDTO.getDate_added() != null && !Objects.equals(productDTO.getDate_added(), found.getDate_added())) {
+            found.setDate_added(productDTO.getDate_added());
+        }
+
+        return this.insertProduct(found);
     }
 
     @Override

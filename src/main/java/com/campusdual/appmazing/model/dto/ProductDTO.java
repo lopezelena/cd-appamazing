@@ -5,15 +5,12 @@ import java.util.Date;
 
 
 public class ProductDTO {
-
-
     private int id;
     private String name;
-    private int stock;
+    private Integer stock;
     private BigDecimal price;
-    private boolean active;
+    private Boolean active;
     private Date date_added;
-
 
     public int getId() {
         return id;
@@ -31,11 +28,11 @@ public class ProductDTO {
         this.name = name;
     }
 
-    public int getStock() {
+    public Integer getStock() {
         return stock;
     }
 
-    public void setStock(int stock) {
+    public void setStock(Integer stock) {
         this.stock = stock;
     }
 
@@ -47,11 +44,11 @@ public class ProductDTO {
         this.price = price;
     }
 
-    public boolean isActive() {
+    public Boolean getActive() {
         return active;
     }
 
-    public void setActive(boolean active) {
+    public void setActive(Boolean active) {
         this.active = active;
     }
 

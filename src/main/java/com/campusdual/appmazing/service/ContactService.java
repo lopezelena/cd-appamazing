@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 
 @Service("ContactService")
@@ -45,7 +46,26 @@ public class ContactService implements IContactService {
 
     @Override
     public int updateContact(ContactDTO contactDTO) {
-        return insertContact(contactDTO);
+        ContactDTO found = this.queryContact(contactDTO);
+
+        if (contactDTO.getEmail() != null && !Objects.equals(contactDTO.getEmail(), found.getEmail())) {
+            found.setEmail(contactDTO.getEmail());
+        }
+        if (contactDTO.getPhone() != null && !Objects.equals(contactDTO.getPhone(), found.getPhone())) {
+            found.setPhone(contactDTO.getPhone());
+        }
+        if (contactDTO.getSecond_surname() != null
+                && (found.getSecond_surname() == null || contactDTO.getSecond_surname().compareTo(found.getSecond_surname()) != 0)) {
+            found.setSecond_surname(contactDTO.getSecond_surname());
+        }
+        if (contactDTO.getFirst_surname() != null && !Objects.equals(contactDTO.getFirst_surname(), found.getFirst_surname())) {
+            found.setFirst_surname(contactDTO.getFirst_surname());
+        }
+        if (contactDTO.getName() != null && !Objects.equals(contactDTO.getName(), found.getName())) {
+            found.setName(contactDTO.getName());
+        }
+
+        return this.insertContact(found);
     }
 
     @Override
